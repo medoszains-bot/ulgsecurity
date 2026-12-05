@@ -122,6 +122,23 @@ header{gap:8px 12px;padding-inline:16px}
 nav{gap:2px}
 nav a{padding:8px 9px;font-size:14px;white-space:nowrap}
 .cmdr{font-size:15px}
+.btn,.tab,nav a,.cols .panel{-webkit-tap-highlight-color:transparent}
+.btn{transition:transform .15s ease,box-shadow .2s ease,filter .2s ease,background .2s ease,border-color .2s ease,color .2s ease}
+@media (hover:hover){
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.45);border-color:var(--gold)}
+.btn:not(.gold):not(:disabled):hover{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
+.btn.gold:hover{filter:brightness(1.12);box-shadow:0 8px 22px color-mix(in srgb,var(--gold) 45%,transparent)}
+a.btn[href*="spreadsheets"]{transition:transform .15s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
+a.btn[href*="spreadsheets"]:hover{background:#fff!important;border-color:#fff!important;color:#1a1405!important;filter:none;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 0 26px 6px rgba(255,255,255,.65),0 8px 22px rgba(0,0,0,.4)}
+nav a:hover{background:var(--surf);color:var(--gold);border-color:var(--gold)}
+main:has(.hero) .cols .panel{transition:transform .18s ease,border-color .18s ease,box-shadow .2s ease,background .2s ease}
+main:has(.hero) .cols .panel:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 1px var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surf))}
+}
+.btn:not(:disabled):active{transform:translateY(1px) scale(.96);box-shadow:inset 0 3px 8px rgba(0,0,0,.45);filter:brightness(.92);transition-duration:.05s}
+a.btn[href*="spreadsheets"]:active{background:#e6e6e6!important;border-color:#fff!important;box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 0 14px 2px rgba(255,255,255,.5)}
+nav a:active{transform:scale(.94);background:color-mix(in srgb,var(--gold) 22%,var(--surf));border-color:var(--gold)}
+main:has(.hero) .cols .panel:active{transform:scale(.98);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--surf))}
+@media (prefers-reduced-motion:reduce){.btn,nav a,main:has(.hero) .cols .panel{transition:none}.btn:hover,main:has(.hero) .cols .panel:hover{transform:none}}
 </style>
 </head>
 <body>
